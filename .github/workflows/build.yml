@@ -1,8 +1,8 @@
 name: Unit tests
 
 on:
+  # push only: a pull_request trigger ran every PR commit twice. PRs from forks get no runs.
   push:
-  pull_request:
 
 permissions:
   contents: read
