@@ -1,8 +1,20 @@
 import com.vanniktech.maven.publish.MavenPublishBaseExtension
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
+import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlugin
+import org.jetbrains.kotlin.gradle.targets.js.yarn.yarn
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
+
+// Raise vulnerable transitive dependencies of the Gradle plugins (AGP, Dokka) on the build classpath.
+// Constraints only set a minimum version for modules that are already in the graph; they add nothing.
+buildscript {
+    dependencies {
+        constraints {
+            libs.bundles.security.constraints.get().forEach { classpath(it) }
+        }
+    }
+}
 
 plugins {
     alias(libs.plugins.android.application) apply false
@@ -33,6 +45,50 @@ apiValidation {
         enabled = true
     }
     nonPublicMarkers.add("kotlin.PublishedApi")
+}
+
+// Security fixes for the JS tooling in kotlin-js-store/yarn.lock (webpack and the browser test runner, never shipped).
+// The Kotlin Gradle plugin pins mocha 11 and karma-webpack 5, which pull vulnerable majors of these packages.
+// Paths are nested so the glob 7 / minimatch 3 users (karma, rimraf) keep their compatible versions.
+// Remove each line once the Kotlin Gradle plugin ships tooling that already depends on a fixed version.
+// After changing these, regenerate the lockfile with: ./gradlew kotlinUpgradeYarnLock --rerun
+plugins.withType<YarnPlugin> {
+    yarn.apply {
+        resolution("**/mocha/diff", "8.0.4")
+        resolution("**/mocha/serialize-javascript", "7.1.4")
+        resolution("**/mocha/glob", "13.0.7")
+        resolution("**/mocha/minimatch", "11.0.10")
+        resolution("**/karma-webpack/minimatch", "11.0.10")
+    }
+}
+
+// Same minimum versions for the build tools' own configurations (AGP lint, Dokka, KSP/Hilt, Kotlin plugin internals)
+// and the sample apps. Many of those configurations don't accept constraints, so this uses a resolution rule, which
+// only raises versions below the minimum and doesn't change the dependencies published in the libraries' POM.
+val securityMinimumVersions = libs.bundles.security.constraints.get().associate { "${it.group}:${it.name}" to it.version!! }
+
+fun isOlderVersion(version: String, minimum: String): Boolean {
+    fun parts(v: String) = Regex("\\d+").findAll(v).map { it.value.toInt() }.toList()
+    val current = parts(version)
+    val min = parts(minimum)
+    for (i in 0 until maxOf(current.size, min.size)) {
+        val diff = current.getOrElse(i) { 0 } - min.getOrElse(i) { 0 }
+        if (diff != 0) return diff < 0
+    }
+    return false
+}
+
+allprojects {
+    configurations.configureEach {
+        resolutionStrategy.eachDependency {
+            val minimum = securityMinimumVersions["${requested.group}:${requested.name}"] ?: return@eachDependency
+            val version = requested.version?.takeUnless { it.isEmpty() || it.any { c -> c in "[]()+," } } ?: return@eachDependency
+            if (isOlderVersion(version, minimum)) {
+                useVersion(minimum)
+                because("Minimum version with security fixes")
+            }
+        }
+    }
 }
 
 // Accept Gradle Terms of Use for test scans

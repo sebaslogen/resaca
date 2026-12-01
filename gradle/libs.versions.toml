@@ -122,6 +122,27 @@ androidx-concurrent-futures = { module = 'androidx.concurrent:concurrent-futures
 errorprone-annotations = { module = 'com.google.errorprone:error_prone_annotations', version.ref = 'errorProneAnnotations' }
 
 
+# Minimum versions with security fixes for transitive dependencies of build tools (AGP lint, Dokka, KSP/Hilt,
+# Kotlin Gradle plugin internals) and of the sample app. Applied as minimum versions in the root build.gradle.kts.
+security-jackson-core = "com.fasterxml.jackson.core:jackson-core:2.22.3"
+security-jackson-databind = "com.fasterxml.jackson.core:jackson-databind:2.22.3"
+security-guava = "com.google.guava:guava:33.7.2-jre"
+security-okio = "com.squareup.okio:okio:3.4.0"
+security-commons-lang3 = "org.apache.commons:commons-lang3:3.18.0"
+security-httpclient = "org.apache.httpcomponents:httpclient:4.5.13"
+security-jose4j = "org.bitbucket.b_c:jose4j:0.9.6"
+security-bcpkix = "org.bouncycastle:bcpkix-jdk18on:1.85"
+security-bcprov = "org.bouncycastle:bcprov-jdk18on:1.85"
+security-freemarker = "org.freemarker:freemarker:2.3.35"
+security-opentelemetry-api = "io.opentelemetry:opentelemetry-api:1.67.0"
+
+[bundles]
+security-constraints = [
+    "security-jackson-core", "security-jackson-databind", "security-guava", "security-okio", "security-commons-lang3",
+    "security-httpclient", "security-jose4j", "security-bcpkix", "security-bcprov", "security-freemarker",
+    "security-opentelemetry-api",
+]
+
 [plugins]
 android-application = { id = 'com.android.application', version.ref = 'agp' }
 android-library = { id = 'com.android.library', version.ref = 'agp' }
