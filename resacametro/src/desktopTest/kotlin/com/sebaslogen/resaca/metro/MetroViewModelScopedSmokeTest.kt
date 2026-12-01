@@ -10,7 +10,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
@@ -59,7 +58,7 @@ internal class MetroViewModelScopedSmokeTest {
     }
 
     @Test
-    fun `metroViewModelScoped returns the same VM across recomposition`() = runComposeUiTest {
+    fun `metroViewModelScoped returns the same VM across recomposition`() = runDesktopComposeUiTest {
         val owner = FakeOwner()
         var version by mutableStateOf(0)
         val captures = mutableListOf<TrackingViewModel>()
@@ -90,7 +89,7 @@ internal class MetroViewModelScopedSmokeTest {
     }
 
     @Test
-    fun `metroViewModelScoped resolves the default factory from LocalMetroViewModelFactory`() = runComposeUiTest {
+    fun `metroViewModelScoped resolves the default factory from LocalMetroViewModelFactory`() = runDesktopComposeUiTest {
         // Regression guard for the default `factory = LocalMetroViewModelFactory.current` parameter added in commit
         // b7d89b7. When the caller omits `factory`, the wrapper must read it from the CompositionLocal — a
         // regression in that branch (e.g. wrong CompositionLocal, or the Metro library changing the binding) would
@@ -117,7 +116,7 @@ internal class MetroViewModelScopedSmokeTest {
     }
 
     @Test
-    fun `metroViewModelScoped returns a new VM when the key changes`() = runComposeUiTest {
+    fun `metroViewModelScoped returns a new VM when the key changes`() = runDesktopComposeUiTest {
         val owner = FakeOwner()
         var key by mutableStateOf("a")
         val captures = mutableListOf<TrackingViewModel>()

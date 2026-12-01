@@ -10,7 +10,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
@@ -32,7 +31,7 @@ internal class RememberScopedComposeTest {
     }
 
     @Test
-    fun `rememberScoped returns the same instance across recomposition`() = runComposeUiTest {
+    fun `rememberScoped returns the same instance across recomposition`() = runDesktopComposeUiTest {
         val owner = FakeOwner()
         var version by mutableStateOf(0)
         val captures = mutableListOf<Any>()
@@ -63,7 +62,7 @@ internal class RememberScopedComposeTest {
     }
 
     @Test
-    fun `rememberScoped returns a new instance when the key changes`() = runComposeUiTest {
+    fun `rememberScoped returns a new instance when the key changes`() = runDesktopComposeUiTest {
         val owner = FakeOwner()
         var key by mutableStateOf("a")
         val captures = mutableListOf<Any>()
