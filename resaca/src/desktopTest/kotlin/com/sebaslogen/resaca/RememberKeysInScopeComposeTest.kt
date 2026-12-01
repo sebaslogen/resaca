@@ -9,7 +9,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
@@ -34,7 +33,7 @@ internal class RememberKeysInScopeComposeTest {
     }
 
     @Test
-    fun `keys still in the list keep their objects alive across recomposition`() = runComposeUiTest {
+    fun `keys still in the list keep their objects alive across recomposition`() = runDesktopComposeUiTest {
         val owner = FakeOwner()
         var keys by mutableStateOf(listOf("x", "y"))
         val builtByKey = mutableMapOf<String, Any>()

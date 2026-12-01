@@ -51,11 +51,12 @@ jobs:
         with:
           xcode-version: 'latest-stable'
 
-      - name: Prepare and open Simulator
+      # Wait until the simulator has fully booted (bootstatus -b) so its first-boot work doesn't compete for CPU
+      # with the JVM tests below, which made the first Compose desktop test time out. The Simulator GUI app isn't needed.
+      - name: Prepare Simulator
         run: |
           xcrun simctl create iphone-15-pro "iPhone 15 Pro"
-          xcrun simctl boot iphone-15-pro
-          open /Applications/Xcode.app/Contents/Developer/Applications/Simulator.app
+          xcrun simctl bootstatus iphone-15-pro -b
 
       - name: Run tests with code coverage
         run: ./gradlew check koverXmlReport

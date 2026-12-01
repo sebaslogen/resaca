@@ -11,7 +11,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
@@ -55,7 +54,7 @@ internal class KoinViewModelScopedSmokeTest {
     }
 
     @Test
-    fun `koinViewModelScoped returns the same VM across recomposition`() = runComposeUiTest {
+    fun `koinViewModelScoped returns the same VM across recomposition`() = runDesktopComposeUiTest {
         val owner = FakeOwner()
         var version by mutableStateOf(0)
         val captures = mutableListOf<TrackingViewModel>()
@@ -88,7 +87,7 @@ internal class KoinViewModelScopedSmokeTest {
     }
 
     @Test
-    fun `koinViewModelScoped returns a new VM when the key changes`() = runComposeUiTest {
+    fun `koinViewModelScoped returns a new VM when the key changes`() = runDesktopComposeUiTest {
         val owner = FakeOwner()
         var key by mutableStateOf("a")
         val captures = mutableListOf<TrackingViewModel>()
