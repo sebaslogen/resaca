@@ -56,7 +56,7 @@ plugins.withType<YarnPlugin> {
     yarn.apply {
         resolution("**/mocha/diff", "8.0.4")
         resolution("**/mocha/serialize-javascript", "7.1.4")
-        resolution("**/mocha/glob", "13.0.7")
+        resolution("**/mocha/glob", "14.0.8")
         resolution("**/mocha/minimatch", "11.0.10")
         resolution("**/karma-webpack/minimatch", "11.0.10")
     }
