@@ -64,4 +64,11 @@ dependencies {
     debugImplementation(libs.androidx.tracing)
     debugImplementation(libs.compose.ui.test.manifest)
     debugImplementation(libs.jetbrains.compose.ui.tooling)
+
+    // AGP resolves the androidTest classpath consistently with the app runtime classpath, turning
+    // every version on the latter into a strict constraint on the former. The Compose UI test libs
+    // need a newer concurrent-futures than the app pulls in. Raise it on the app classpath too.
+    constraints {
+        implementation(libs.androidx.concurrent.futures)
+    }
 }
