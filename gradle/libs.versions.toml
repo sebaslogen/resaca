@@ -20,7 +20,7 @@ binary-compatibility-validator = '0.18.2'
 dokka = '2.3.0'
 maven = '0.37.0'
 # Compose Multiplatform
-compose-plugin = '1.12.2'
+compose-plugin = '1.13.0'
 # Compose libs not included in multiplatform
 compose-ui-test-junit = '1.11.4'
 compose-ui-test-manifest = '1.11.4'
