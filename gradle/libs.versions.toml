@@ -125,7 +125,7 @@ errorprone-annotations = { module = 'com.google.errorprone:error_prone_annotatio
 # Minimum versions with security fixes for transitive dependencies of build tools (AGP lint, Dokka, KSP/Hilt,
 # Kotlin Gradle plugin internals) and of the sample app. Applied as minimum versions in the root build.gradle.kts.
 security-jackson-core = "com.fasterxml.jackson.core:jackson-core:2.22.3"
-security-jackson-databind = "com.fasterxml.jackson.core:jackson-databind:2.22.3"
+security-jackson-databind = "com.fasterxml.jackson.core:jackson-databind:2.23.0"
 security-guava = "com.google.guava:guava:33.7.2-jre"
 security-okio = "com.squareup.okio:okio:3.4.0"
 security-commons-lang3 = "org.apache.commons:commons-lang3:3.18.0"
