@@ -52,6 +52,12 @@ jobs:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
 
+      # TODO: remove once a CodeQL release supports Kotlin 2.5 (added upstream in github/codeql on 2026-11-30, not yet released
+      # as of CLI 2.27.7). Until then the extractor rejects Kotlin >= 2.4.30, so compile with the last supported version.
+      - name: Pin Kotlin to a CodeQL-supported version
+        if: matrix.build-mode == 'manual'
+        run: sed -i "s/^kotlin = .*/kotlin = '2.4.21'/" gradle/libs.versions.toml
+
       # CodeQL only extracts code that is actually compiled while tracing, so skip the build cache and
       # compile in-process. Only the JVM/Android targets are compiled; iOS/JS/wasm sources aren't analyzable.
       - name: Build
