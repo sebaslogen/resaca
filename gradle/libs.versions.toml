@@ -135,7 +135,7 @@ security-jose4j = "org.bitbucket.b_c:jose4j:0.9.6"
 security-bcpkix = "org.bouncycastle:bcpkix-jdk18on:1.85"
 security-bcprov = "org.bouncycastle:bcprov-jdk18on:1.87"
 security-freemarker = "org.freemarker:freemarker:2.3.35"
-security-opentelemetry-api = "io.opentelemetry:opentelemetry-api:1.67.0"
+security-opentelemetry-api = "io.opentelemetry:opentelemetry-api:1.69.0"
 
 [bundles]
 security-constraints = [
