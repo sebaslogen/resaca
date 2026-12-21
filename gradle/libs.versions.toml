@@ -128,7 +128,7 @@ errorprone-annotations = { module = 'com.google.errorprone:error_prone_annotatio
 security-jackson-core = "com.fasterxml.jackson.core:jackson-core:2.22.3"
 security-jackson-databind = "com.fasterxml.jackson.core:jackson-databind:2.23.0"
 security-guava = "com.google.guava:guava:33.7.2-jre"
-security-okio = "com.squareup.okio:okio:3.4.0"
+security-okio = "com.squareup.okio:okio:3.18.2"
 security-commons-lang3 = "org.apache.commons:commons-lang3:3.22.0"
 security-httpclient = "org.apache.httpcomponents:httpclient:4.5.13"
 security-jose4j = "org.bitbucket.b_c:jose4j:0.9.6"
